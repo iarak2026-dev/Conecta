@@ -1,0 +1,176 @@
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    font-family: 'Poppins', sans-serif;
+    background:#f8fafc;
+}
+
+.hero{
+    min-height:100vh;
+    position:relative;
+    overflow:hidden;
+
+    background: linear-gradient(
+        135deg,
+        #1E3A8A 0%,
+        #4F46E5 50%,
+        #A855F7 100%
+    );
+}
+
+.hero-content{
+    max-width:1200px;
+    margin:auto;
+
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+
+    min-height:100vh;
+
+    padding:0 5%;
+}
+
+.hero-text{
+    max-width:550px;
+    color:white;
+    z-index:2;
+}
+
+.hero-text h1{
+    font-size:5rem;
+    font-weight:700;
+    margin-bottom:10px;
+}
+
+.hero-text h2{
+    font-size:2.3rem;
+    line-height:1.2;
+    margin-bottom:25px;
+}
+
+.hero-text p{
+    font-size:1.1rem;
+    line-height:1.8;
+    opacity:.9;
+    margin-bottom:35px;
+}
+
+.buttons{
+    display:flex;
+    gap:20px;
+}
+
+.btn-primary{
+    text-decoration:none;
+    background:white;
+    color:#4F46E5;
+
+    padding:15px 30px;
+    border-radius:50px;
+
+    font-weight:600;
+    transition:.3s;
+}
+
+.btn-primary:hover{
+    transform:translateY(-3px);
+}
+
+.btn-secondary{
+    text-decoration:none;
+    border:2px solid white;
+
+    color:white;
+
+    padding:15px 30px;
+    border-radius:50px;
+
+    font-weight:600;
+}
+
+.phone-area{
+    position:relative;
+    width:500px;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+}
+
+.phone-area img{
+    width:320px;
+    filter:drop-shadow(0 20px 40px rgba(0,0,0,.3));
+     z-index: 1;
+}
+
+.floating-card{
+    position:absolute;
+
+    background:white;
+    color:#1E293B;
+
+    padding:15px 20px;
+    border-radius:15px;
+
+    font-weight:600;
+
+    box-shadow:
+    0 10px 30px rgba(0,0,0,.15);
+
+    z-index: 2;
+}
+
+.card1{
+    top:100px;
+    left:-30px;
+}
+
+.card2{
+    top:250px;
+    right:-20px;
+}
+
+.card3{
+    bottom:100px;
+    left:20px;
+}
+
+.circle{
+    position:absolute;
+    border-radius:50%;
+    opacity:.15;
+}
+
+.circle1{
+    width:500px;
+    height:500px;
+
+    background:#ffffff;
+
+    top:-150px;
+    left:-150px;
+}
+
+.circle2{
+    width:400px;
+    height:400px;
+
+    background:#06B6D4;
+
+    bottom:-150px;
+    right:-100px;
+}
+
+.circle3{
+    width:250px;
+    height:250px;
+
+    background:#F472B6;
+
+    top:150px;
+    right:250px;
+}

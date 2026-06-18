@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Conecta - Controle Financeiro</title>
+
+    <!-- Fonte -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Ícones -->
+    <link rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="sistema.css">
+</head>
+
+<body>
+
+    <div class="app">
+
+        <!-- SIDEBAR -->
+        <aside class="sidebar">
+
+            <div class="logo">
+                <h1>Conecta</h1>
+                <p>Controle Financeiro Inteligente</p>
+            </div>
+
+            <nav>
+
+                <button class="nav-btn active" data-section="dashboard">
+                    <i class="fa-solid fa-chart-line"></i>
+                    Dashboard
+                </button>
+
+                <button class="nav-btn" data-section="historico">
+                    <i class="fa-solid fa-clock-rotate-left"></i>
+                    Histórico
+                </button>
+
+                <button class="nav-btn" data-section="orcamento">
+                    <i class="fa-solid fa-bullseye"></i>
+                    Orçamento
+                </button>
+
+                <button class="nav-btn" data-section="relatorios">
+                    <i class="fa-solid fa-chart-pie"></i>
+                    Relatórios
+                </button>
+
+                <button class="nav-btn" data-section="cadastro">
+                    <i class="fa-solid fa-plus"></i>
+                    Novo Lançamento
+                </button>
+
+            </nav>
+
+        </aside>
+
+        <!-- CONTEÚDO -->
+        <main class="content">
+
+            <!-- DASHBOARD -->
+            <section id="dashboard" class="section active">
+
+                <h2>Bem-vindo ao Conecta</h2>
+                <p class="subtitle">
+                    Centralize seus gastos, receitas e metas financeiras.
+                </p>
+
+                <div class="saldo-card">
+
+                    <span>Saldo Total</span>
+
+                    <h1 id="saldoTotal">
+                        R$ 0,00
+                    </h1>
+
+                </div>
+
+                <div class="cards">
+
+                    <div class="card receita">
+
+                        <h3>Receitas</h3>
+
+                        <p id="totalReceitas">
+                            R$ 0,00
+                        </p>
+
+                    </div>
+
+                    <div class="card despesa">
+
+                        <h3>Despesas</h3>
+
+                        <p id="totalDespesas">
+                            R$ 0,00
+                        </p>
+
+                    </div>
+
+                    <div class="card disponivel">
+
+                        <h3>Disponível</h3>
+
+                        <p id="valorDisponivel">
+                            R$ 0,00
+                        </p>
+
+                    </div>
+
+                </div>
+
+                <div class="grafico-container">
+
+                    <h3>Evolução Financeira</h3>
+
+                    <canvas id="graficoDashboard"></canvas>
+
+                </div>
+
+            </section>
+
+            <!-- HISTÓRICO -->
+            <section id="historico" class="section">
+
+                <h2>Histórico Financeiro</h2>
+
+                <div class="filtros">
+
+                    <input
+                    type="text"
+                    id="pesquisaHistorico"
+                    placeholder="Pesquisar movimentação">
+
+                    <select id="filtroTipo">
+
+                        <option value="">
+                            Todos
+                        </option>
+
+                        <option value="receita">
+                            Receita
+                        </option>
+
+                        <option value="despesa">
+                            Despesa
+                        </option>
+
+                    </select>
+
+                </div>
+
+                <div id="listaHistorico">
+
+                </div>
+
+            </section>
+
+            <!-- ORÇAMENTO -->
+            <section id="orcamento" class="section">
+
+                <h2>Controle de Orçamento</h2>
+
+                <div class="orcamento-item">
+
+                    <div class="orcamento-info">
+                        <span>Alimentação</span>
+                        <span id="alimValor">
+                            R$ 0 / R$ 800
+                        </span>
+                    </div>
+
+                    <div class="barra">
+                        <div class="progresso" id="alimBarra"></div>
+                    </div>
+
+                </div>
+
+                <div class="orcamento-item">
+
+                    <div class="orcamento-info">
+                        <span>Transporte</span>
+                        <span id="transValor">
+                            R$ 0 / R$ 500
+                        </span>
+                    </div>
+
+                    <div class="barra">
+                        <div class="progresso" id="transBarra"></div>
+                    </div>
+
+                </div>
+
+            </section>
+
+            <!-- RELATÓRIOS -->
+            <section id="relatorios" class="section">
+
+                <h2>Relatórios Financeiros</h2>
+
+                <div class="relatorio-cards">
+
+                    <div class="relatorio-card">
+
+                        <h4>Receitas do Mês</h4>
+
+                        <h2 id="relatorioReceitas">
+                            R$ 0,00
+                        </h2>
+
+                    </div>
+
+                    <div class="relatorio-card">
+
+                        <h4>Despesas do Mês</h4>
+
+                        <h2 id="relatorioDespesas">
+                            R$ 0,00
+                        </h2>
+
+                    </div>
+
+                </div>
+
+                <div class="grafico-categorias">
+
+                    <h3>Gastos por Categoria</h3>
+
+                    <div id="categoriasRelatorio">
+
+                    </div>
+
+                </div>
+
+            </section>
+
+            <!-- CADASTRO -->
+            <section id="cadastro" class="section">
+
+                <h2>Novo Lançamento</h2>
+
+                <form id="formLancamento">
+
+                    <input
+                    type="text"
+                    id="descricao"
+                    placeholder="Descrição"
+                    required>
+
+                    <input
+                    type="number"
+                    id="valor"
+                    placeholder="Valor"
+                    step="0.01"
+                    required>
+
+                    <select id="tipo">
+
+                        <option value="receita">
+                            Receita
+                        </option>
+
+                        <option value="despesa">
+                            Despesa
+                        </option>
+
+                    </select>
+
+                    <select id="categoria">
+
+                        <option>Alimentação</option>
+                        <option>Transporte</option>
+                        <option>Lazer</option>
+                        <option>Moradia</option>
+                        <option>Saúde</option>
+                        <option>Educação</option>
+                        <option>Salário</option>
+                        <option>Freelance</option>
+                        <option>Outros</option>
+
+                    </select>
+
+                    <input
+                    type="date"
+                    id="data"
+                    required>
+
+                    <button type="submit">
+
+                        Adicionar Lançamento
+
+                    </button>
+
+                </form>
+
+                <p id="mensagem"></p>
+
+            </section>
+
+        </main>
+
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="script.js"></script>
+
+</body>
+</html>
